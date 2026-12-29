@@ -37,6 +37,12 @@ class SameDirPlugin(mkdocs.plugins.BasePlugin):
                 or f.is_javascript()
                 or f.is_css()
                 or f.name == "CNAME"
+                # Material's meta plugin reads this file in its own on_files hook.
+                or (
+                    f.src_path == ".meta.yml"
+                    and hasattr(f, "inclusion")
+                    and f.inclusion is mkdocs.structure.files.InclusionLevel.EXCLUDED
+                )
             ):
                 result.append(f)
 
